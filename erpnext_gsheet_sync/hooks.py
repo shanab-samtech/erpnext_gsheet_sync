@@ -8,6 +8,12 @@ app_license = "mit"
 # Apps
 # ------------------
 
+doc_events = {
+    "*": {
+        "on_submit": "erpnext_gsheet_sync.gsheet_push.enqueue_push",
+        # "on_update": "erpnext_gsheet_sync.gsheet_push.enqueue_push",
+    }
+}
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page

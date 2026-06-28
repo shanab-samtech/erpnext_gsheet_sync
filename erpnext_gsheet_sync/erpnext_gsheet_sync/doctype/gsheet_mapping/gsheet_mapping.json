@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-06-28 22:44:18.951847",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "target_doctype",
+  "sheet_id",
+  "worksheet_name",
+  "column_break_nkjx",
+  "is_active",
+  "service_account_json_key",
+  "trigger_events",
+  "section_break_trbs",
+  "field_mappings"
+ ],
+ "fields": [
+  {
+   "fieldname": "target_doctype",
+   "fieldtype": "Link",
+   "label": "Target DocType",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "sheet_id",
+   "fieldtype": "Data",
+   "label": "Google Sheet ID"
+  },
+  {
+   "fieldname": "worksheet_name",
+   "fieldtype": "Data",
+   "label": "Worksheet Name"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  },
+  {
+   "fieldname": "column_break_nkjx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "service_account_json_key",
+   "fieldtype": "Attach",
+   "label": "Service Account JSON Key"
+  },
+  {
+   "fieldname": "trigger_events",
+   "fieldtype": "Select",
+   "label": "Trigger Events",
+   "options": "\non_submit\non_update"
+  },
+  {
+   "fieldname": "section_break_trbs",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "field_mappings",
+   "fieldtype": "Table",
+   "label": "Field Mappings",
+   "options": "GSheet Field Mapping"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-28 23:17:10.381497",
+ "modified_by": "Administrator",
+ "module": "Erpnext Gsheet Sync",
+ "name": "GSheet Mapping",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
