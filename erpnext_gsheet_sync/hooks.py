@@ -14,6 +14,16 @@ doc_events = {
         # "on_update": "erpnext_gsheet_sync.gsheet_push.enqueue_push",
     }
 }
+
+fixtures = [
+    {
+        "dt": "Client Script",
+        "filters": [
+            ["module", "=", "Erpnext Gsheet Sync"]
+        ]
+    },
+]
+
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
