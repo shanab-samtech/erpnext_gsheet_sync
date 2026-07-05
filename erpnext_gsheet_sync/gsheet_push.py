@@ -133,21 +133,46 @@ def upsert_rows(ws, new_rows, key_value):
 
 
 def enqueue_push(doc, method=None):
-    has_mapping = frappe.db.exists(
+    mapping_name = frappe.db.get_value(
         "GSheet Mapping",
-        {"target_doctype": doc.doctype, "is_active": 1}
+        {"target_doctype": doc.doctype, "is_active": 1},
+        "name"
     )
-    if not has_mapping:
+    if not mapping_name:
+        return
+
+    if not passes_condition(doc, mapping_name):
         return
 
     frappe.enqueue(
+        # ↓ FIXED: correct full module path
         "erpnext_gsheet_sync.gsheet_push.push_document",
         doctype=doc.doctype,
         docname=doc.name,
         queue="default",
         timeout=120,
-        now=True  # ← set True for testing so it runs immediately, not in background
+        now=True
     )
+
+def passes_condition(doc, mapping_name):
+    """
+    Evaluate the sync_condition written in GSheet Mapping.
+    The user writes a Python expression using `doc` — e.g:
+        doc.stock_entry_type == "Manufacture"
+    Returns True if condition passes or if no condition is written.
+    """
+    condition = frappe.db.get_value("GSheet Mapping", mapping_name, "sync_condition")
+
+    # No condition written → always sync
+    if not condition or not condition.strip():
+        return True
+
+    try:
+        result = eval(condition.strip(), {"doc": doc, "__builtins__": {}})
+        return bool(result)
+    except Exception:
+        # Syntax error or crash → skip silently
+        return False
 
 
 @frappe.whitelist()
