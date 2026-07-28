@@ -8,6 +8,7 @@
   "target_doctype",
   "sheet_id",
   "worksheet_name",
+  "fill_parent_fields_in_all_rows",
   "column_break_nkjx",
   "is_active",
   "service_account_json_key",
@@ -69,12 +70,19 @@
    "fieldname": "sync_condition",
    "fieldtype": "Code",
    "label": "Sync Condition"
+  },
+  {
+   "default": "0",
+   "description": "If checked, parent field values are repeated on every child row instead of only the first row of each document.",
+   "fieldname": "fill_parent_fields_in_all_rows",
+   "fieldtype": "Check",
+   "label": "Fill Parent Fields in All Rows"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-07-05 22:42:07.919491",
+ "modified": "2026-07-28 06:24:28.721796",
  "modified_by": "Administrator",
  "module": "Erpnext Gsheet Sync",
  "name": "GSheet Mapping",
