@@ -44,7 +44,11 @@ def push_document(doctype, docname):
         return
 
     headers = [row.column_header for row in field_mappings]
-    rows = build_rows(doc, field_mappings)
+    rows = build_rows(
+        doc,
+        field_mappings,
+        fill_parent_fields_in_all_rows=mapping.get("fill_parent_fields_in_all_rows")
+    )
 
     gc = get_gsheet_client(mapping.name)
     sh = gc.open_by_key(mapping.sheet_id)
@@ -62,7 +66,7 @@ def ensure_headers(ws, headers):
         ws.insert_row(headers, index=1)
 
 
-def build_rows(doc, field_mappings):
+def build_rows(doc, field_mappings, fill_parent_fields_in_all_rows=False):
     parent_mappings = [f for f in field_mappings if not f.is_child_field]
 
     child_groups = {}
@@ -90,7 +94,7 @@ def build_rows(doc, field_mappings):
 
     for i, child_row in enumerate(child_rows_data):
         row_dict = {}
-        if i == 0:
+        if i == 0 or fill_parent_fields_in_all_rows:
             row_dict.update(parent_values)
         for f in child_groups.get(first_ct, []):
             val = child_row.get(f.erpnext_fieldname)
